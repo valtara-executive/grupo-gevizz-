@@ -1,438 +1,512 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grupo Gevizz | División Tecnológica de Valtara</title>
-    <meta name="description" content="Grupo Gevizz: Soluciones web de alto impacto, eficiencia operativa e inclusión radical. División de tecnología de Valtara.">
+    <title>Grupo Gevizz | Matriz de Ingeniería Web</title>
+    <meta name="description" content="Grupo Gevizz: La matriz tecnológica creadora de Valtara. Soluciones web de alto impacto, rentabilidad absoluta e inclusión radical.">
     
-    <!-- Tipografía Institucional -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Íconos (FontAwesome) -->
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         :root {
-            --bg-principal: #0f172a;       
-            --bg-secundario: #1e293b;      
-            --bg-terciario: #0b1120;
-            --texto-blanco: #f8fafc;       
-            --texto-mutado: #94a3b8;      
-            --acento-azul: #3b82f6; 
-            --acento-verde: #10b981;       
-            --borde-sutil: rgba(255, 255, 255, 0.1);
+            /* Paleta Premium Oscura */
+            --bg-base: #050b14;
+            --bg-surface: #0a1122;
+            --bg-surface-glass: rgba(10, 17, 34, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #3b82f6; /* Azul eléctrico */
+            --accent-glow: rgba(59, 130, 246, 0.4);
+            --accent-success: #10b981; /* Verde rentabilidad */
+            --border-light: rgba(255, 255, 255, 0.08);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        html { scroll-behavior: smooth; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
 
         body {
-            background-color: var(--bg-principal);
-            color: var(--texto-blanco);
+            background-color: var(--bg-base);
+            color: var(--text-main);
             font-family: 'Urbanist', sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-x: hidden;
         }
 
-        /* COMPONENTES GENERALES */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 20px;
+        /* Utilidades tipográficas */
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 40px;
-            margin-bottom: 20px;
-            color: var(--texto-blanco);
-        }
-
-        .section-title span { color: var(--acento-azul); }
-
-        .section-subtitle {
-            font-size: 18px;
-            color: var(--texto-mutado);
-            margin-bottom: 50px;
-            max-width: 800px;
-        }
-
-        /* HEADER & NAV */
         header {
-            position: fixed;
-            top: 0; width: 100%;
-            background-color: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--borde-sutil);
+            position: fixed; top: 0; width: 100%;
+            background: var(--bg-surface-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-light);
             z-index: 1000;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.3s ease;
         }
 
         .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 26px; font-weight: 700;
-            color: var(--texto-blanco);
-            text-decoration: none;
+            font-size: 28px; font-weight: 700;
+            color: var(--text-main); text-decoration: none;
+            display: flex; align-items: center; gap: 10px;
         }
-        .logo span { color: var(--acento-azul); }
+        .logo span { color: var(--accent-primary); }
 
-        .nav-links {
-            display: flex; gap: 30px; list-style: none;
-        }
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
         .nav-links a {
-            color: var(--texto-mutado);
-            text-decoration: none;
-            font-weight: 600; font-size: 16px;
-            transition: color 0.3s;
+            color: var(--text-main); text-decoration: none;
+            font-weight: 500; font-size: 15px; font-family: 'Urbanist', sans-serif;
+            text-transform: uppercase; letter-spacing: 1px;
+            position: relative; transition: color 0.3s;
         }
-        .nav-links a:hover { color: var(--acento-azul); }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--accent-primary); }
+        .nav-links a:hover::after { width: 100%; }
 
-        /* HERO SECTION */
+        .btn-nav {
+            background: var(--gradient-primary);
+            padding: 10px 24px; border-radius: 30px;
+            color: white !important; font-weight: 700 !important;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        .btn-nav::after { display: none; }
+
         .hero {
-            min-height: 100vh;
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            text-align: center;
-            padding: 120px 20px 60px;
-            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 60%);
+            position: relative; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 120px 5% 60px; text-align: center;
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop') no-repeat center center/cover;
         }
-        .hero-tag {
-            font-size: 14px; font-weight: 700; letter-spacing: 4px;
-            color: var(--acento-azul); text-transform: uppercase;
-            margin-bottom: 20px;
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(5, 11, 20, 0.8), rgba(5, 11, 20, 1));
+            z-index: 1;
         }
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 64px; line-height: 1.1;
-            max-width: 900px; margin-bottom: 25px;
-        }
-        .hero p {
-            font-size: 22px; font-weight: 300;
-            color: var(--texto-mutado); max-width: 700px;
-            margin-bottom: 40px;
-        }
-        .btn {
-            background-color: var(--acento-azul); color: var(--texto-blanco);
-            padding: 15px 35px; border-radius: 6px;
-            text-decoration: none; font-weight: 600; font-size: 18px;
-            transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px;
-            border: 1px solid transparent;
-        }
-        .btn:hover { background-color: #2563eb; transform: translateY(-2px); }
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid var(--texto-mutado);
-            color: var(--texto-blanco);
-        }
-        .btn-outline:hover {
-            border-color: var(--texto-blanco);
-            background-color: rgba(255,255,255,0.05);
+        .hero-content { position: relative; z-index: 2; max-width: 1000px; }
+        
+        .badge {
+            display: inline-block; padding: 8px 20px; border-radius: 50px;
+            background: rgba(59, 130, 246, 0.1); border: 1px solid var(--accent-primary);
+            color: var(--accent-primary); font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; font-size: 12px; margin-bottom: 30px;
+            box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        /* FILOSOFIA (GRID) */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-        .card {
-            background-color: var(--bg-secundario);
-            padding: 40px; border-radius: 12px;
-            border: 1px solid var(--borde-sutil);
-        }
-        .card i { font-size: 40px; color: var(--acento-azul); margin-bottom: 20px; }
-        .card h3 { font-size: 24px; margin-bottom: 15px; }
+        .hero h1 { font-size: clamp(3rem, 6vw, 5rem); line-height: 1.1; margin-bottom: 25px; }
+        .hero p { font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--text-muted); font-weight: 300; margin-bottom: 40px; max-width: 800px; margin-inline: auto; }
 
-        /* SOLUCIONES */
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-        .solucion-card {
-            background-color: var(--bg-secundario);
-            padding: 40px; border-radius: 12px; text-align: center;
-            border-top: 4px solid var(--acento-azul);
-            transition: transform 0.3s;
+        .btn-main {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--gradient-primary); color: #fff;
+            padding: 18px 40px; border-radius: 50px; font-size: 18px; font-weight: 700;
+            text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3); border: none; cursor: pointer;
         }
-        .solucion-card:hover { transform: translateY(-5px); }
-        .solucion-card i { font-size: 48px; color: var(--acento-azul); margin-bottom: 20px; }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5); }
 
-        /* RENTABILIDAD Y CASO DE ÉXITO */
-        .rentabilidad-seccion { background-color: var(--bg-terciario); }
-        .stats-container { display: flex; align-items: center; gap: 40px; margin-bottom: 40px; }
-        .big-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 100px; font-weight: 700; color: var(--acento-verde); line-height: 1;
+        .promo-banner {
+            background: linear-gradient(90deg, #10b981 0%, #047857 100%);
+            padding: 20px 5%; text-align: center; color: white;
+            position: relative; z-index: 10;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
         }
-        .exito-box {
-            background: linear-gradient(135deg, var(--bg-secundario), rgba(16, 185, 129, 0.1));
-            padding: 40px; border-radius: 12px; border-left: 4px solid var(--acento-verde);
+        .promo-banner p { font-size: 18px; font-weight: 600; margin: 0; display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .promo-banner span.highlight { background: rgba(0,0,0,0.2); padding: 5px 15px; border-radius: 20px; font-weight: 800; }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 100px 5%; }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-header h2 { font-size: 3.5rem; margin-bottom: 20px; }
+        .section-header p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
+
+        /* Grid de Nosotros / Matriz */
+        .grid-split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .image-glass {
+            position: relative; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-light);
+        }
+        .image-glass img { width: 100%; height: auto; display: block; transition: transform 0.7s; }
+        .image-glass:hover img { transform: scale(1.05); }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: 20px; padding: 40px; transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--gradient-primary); transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--accent-primary); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card i { font-size: 40px; color: var(--accent-primary); margin-bottom: 25px; }
+        .service-card h3 { font-size: 24px; margin-bottom: 15px; }
+        .service-card p { color: var(--text-muted); font-size: 16px; margin-bottom: 20px;}
+        .tech-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+        .tech-tag { font-size: 12px; font-weight: 700; padding: 4px 12px; background: rgba(255,255,255,0.05); border-radius: 20px; color: var(--text-muted); }
+
+        .success-case {
+            background: linear-gradient(135deg, var(--bg-surface) 0%, #0b1426 100%);
+            border: 1px solid var(--border-light); border-radius: 30px;
+            padding: 60px; margin-top: 60px; position: relative; overflow: hidden;
+        }
+        .success-badge {
+            position: absolute; top: 30px; right: -40px; background: var(--accent-primary);
+            color: white; font-weight: 800; padding: 10px 50px; transform: rotate(45deg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-size: 12px; letter-spacing: 2px;
         }
 
-        /* INCLUSION RADICAL */
-        .lista-inclusion { list-style: none; }
-        .lista-inclusion li {
-            position: relative; padding-left: 40px; margin-bottom: 20px; font-size: 18px;
-        }
-        .lista-inclusion li i {
-            position: absolute; left: 0; top: 4px; color: var(--acento-azul); font-size: 20px;
-        }
-
-        /* FAQ ACCORDION (Pure HTML/CSS) */
-        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-wrapper { max-width: 900px; margin: 0 auto; }
         details {
-            background-color: var(--bg-secundario);
-            margin-bottom: 15px; border-radius: 8px;
-            border: 1px solid var(--borde-sutil);
+            background: var(--bg-surface); margin-bottom: 20px; border-radius: 15px;
+            border: 1px solid var(--border-light); overflow: hidden; transition: all 0.3s;
         }
+        details[open] { border-color: var(--accent-primary); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
         summary {
-            padding: 20px; font-size: 18px; font-weight: 600;
-            cursor: pointer; list-style: none; display: flex;
-            justify-content: space-between; align-items: center;
+            padding: 25px 30px; font-size: 20px; font-family: 'Playfair Display', serif; font-weight: 600;
+            cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
         }
         summary::-webkit-details-marker { display: none; }
         summary::after {
-            content: '\f078'; font-family: 'FontAwesome'; color: var(--acento-azul);
-            transition: transform 0.3s;
+            content: '\f067'; font-family: 'FontAwesome'; color: var(--accent-primary);
+            transition: transform 0.3s; font-size: 16px;
         }
-        details[open] summary::after { transform: rotate(180deg); }
-        .faq-content {
-            padding: 0 20px 20px; color: var(--texto-mutado);
-            border-top: 1px solid var(--borde-sutil); margin-top: 10px; padding-top: 15px;
-        }
+        details[open] summary::after { content: '\f068'; transform: rotate(180deg); }
+        .faq-content { padding: 0 30px 30px; color: var(--text-muted); line-height: 1.8; }
 
-        /* FOOTER & CONTACTO */
-        footer {
-            background-color: var(--bg-terciario); border-top: 1px solid var(--borde-sutil);
-            padding: 60px 20px 30px; text-align: center;
+        .contact-section { background: var(--bg-surface); position: relative; }
+        .form-container {
+            background: var(--bg-base); padding: 50px; border-radius: 20px;
+            border: 1px solid var(--border-light); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
-        .contacto-grid {
-            display: flex; justify-content: center; gap: 50px; margin: 40px 0;
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; margin-bottom: 10px; font-weight: 600; font-size: 14px; color: var(--text-muted); }
+        .form-control {
+            width: 100%; padding: 15px 20px; background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-light); border-radius: 10px;
+            color: white; font-family: 'Urbanist', sans-serif; font-size: 16px; transition: all 0.3s;
         }
-        .contacto-item {
-            display: flex; flex-direction: column; align-items: center; gap: 15px;
-        }
-        .contacto-item i { font-size: 32px; color: var(--acento-azul); }
-        .contacto-item a { color: var(--texto-blanco); text-decoration: none; font-size: 18px; }
-        .contacto-item a:hover { color: var(--acento-azul); }
+        .form-control:focus { outline: none; border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05); }
+        select.form-control { appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%233b82f6%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 20px top 50%; background-size: 12px auto; }
         
-        .footer-legal { margin-top: 50px; color: var(--texto-mutado); font-size: 14px; }
+        /* Footer */
+        footer { padding: 40px 5%; text-align: center; border-top: 1px solid var(--border-light); background: #000; }
 
-        /* RESPONSIVE DESIGN */
-        @media (max-width: 900px) {
-            .grid-2, .grid-3 { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 42px; }
-            .stats-container { flex-direction: column; text-align: center; gap: 20px; }
-            .nav-links { display: none; /* En móvil se simplifica u oculta */ }
-            .contacto-grid { flex-direction: column; gap: 30px; }
+        /* Responsive */
+        @media (max-width: 992px) {
+            .grid-split { grid-template-columns: 1fr; }
+            .nav-links { display: none; /* Simplificado para móvil en este archivo */ }
+            .hero h1 { font-size: 3rem; }
+            .success-case { padding: 40px 20px; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <a href="#" class="logo">Grupo <span>Gevizz</span></a>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-code-branch"></i> Grupo <span>Gevizz</span>
+        </a>
         <nav>
             <ul class="nav-links">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#soluciones">Soluciones</a></li>
-                <li><a href="#rentabilidad">Rentabilidad</a></li>
+                <li><a href="#matriz">La Matriz</a></li>
+                <li><a href="#soluciones">Ingeniería</a></li>
+                <li><a href="#exito">Caso de Éxito</a></li>
                 <li><a href="#inclusion">Inclusión</a></li>
                 <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contacto" class="btn-nav">Contactar</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <section id="inicio" class="hero">
-            <div class="hero-tag">División Tecnológica Valtara</div>
-            <h1>Innovación Web, Eficiencia y <span style="color: var(--acento-azul)">Accesibilidad Total</span></h1>
-            <p>Construimos plataformas digitales de alto impacto con costos operativos cercanos a cero. Tecnología diseñada para conectar a todos sin barreras.</p>
-            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <a href="#soluciones" class="btn">Conoce nuestras soluciones</a>
-                <a href="#contacto" class="btn btn-outline">Contactar División</a>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">División Tecnológica Global</div>
+            <h1>Ingeniería Web de Élite.<br><span class="text-gradient">Rentabilidad Absoluta.</span></h1>
+            <p>Somos la matriz creadora detrás de soluciones de alto impacto. Arquitecturas digitales avanzadas con tiempos de carga milimétricos y costos operativos llevados a cero.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                <a href="#contacto" class="btn-main">Iniciar Proyecto <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#matriz" class="btn-main" style="background: transparent; border: 1px solid var(--accent-primary); box-shadow: none;">Conocer la Matriz</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="nosotros" class="container">
-            <h2 class="section-title">Nuestro <span>ADN corporativo</span></h2>
-            <p class="section-subtitle">Somos el motor tecnológico de Valtara, enfocados en democratizar el acceso a herramientas digitales de primer nivel.</p>
-            
-            <div class="grid-2">
-                <div class="card">
-                    <i class="fa-solid fa-rocket"></i>
-                    <h3>Nuestra Misión</h3>
-                    <p>Crear infraestructura web que rompa barreras económicas y funcionales. Desarrollamos soluciones inmersivas y escalables, asegurando que cualquier empresa pueda tener presencia digital premium sin ser devorada por costos de mantenimiento.</p>
-                </div>
-                <div class="card">
-                    <i class="fa-solid fa-eye"></i>
-                    <h3>Nuestra Visión</h3>
-                    <p>Convertirnos en el estándar absoluto de desarrollo web inclusivo, donde la accesibilidad universal y la optimización de recursos no sean características opcionales, sino el cimiento fundamental de cada proyecto digital.</p>
-                </div>
-            </div>
-        </section>
+    <div class="promo-banner">
+        <p>
+            <i class="fa-solid fa-bolt" style="color: #fde047;"></i>
+            <strong>OFERTA DE INTRODUCCIÓN:</strong> Tu ecosistema digital por el costo del dominio. 
+            <span class="highlight">¿Dominio Genérico? Desarrollo 100% GRATIS.</span>
+            <a href="#contacto" style="color: white; text-decoration: underline; font-weight: 700; margin-left: 10px;">Reclamar ahora</a>
+        </p>
+    </div>
 
-        <section id="soluciones" class="container" style="background-color: var(--bg-terciario); border-radius: 20px; padding: 60px;">
-            <div style="text-align: center;">
-                <h2 class="section-title">Soluciones de <span>Ingeniería Web</span></h2>
-                <p class="section-subtitle" style="margin: 0 auto 50px;">Arquitecturas modernas sin dependencias frágiles.</p>
-            </div>
-            
-            <div class="grid-3">
-                <div class="solucion-card">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                    <h3>Aplicaciones PWA</h3>
-                    <p>Apps Web Progresivas instalables, con soporte offline y notificaciones. Todo el poder de una app nativa desde el navegador.</p>
-                </div>
-                <div class="solucion-card">
-                    <i class="fa-solid fa-vr-cardboard"></i>
-                    <h3>Web Inmersiva</h3>
-                    <p>Experiencias interactivas avanzadas y diseños altamente estéticos que capturan la atención y comunican el valor de tu marca.</p>
-                </div>
-                <div class="solucion-card">
-                    <i class="fa-solid fa-database"></i>
-                    <h3>Bases de Datos</h3>
-                    <p>Implementación y optimización de bases de datos seguras y escalables para el manejo de información sensible y operaciones robustas.</p>
-                </div>
-            </div>
-            <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--borde-sutil);">
-                <p style="color: var(--texto-mutado);"><strong>Sinergia Corporativa:</strong> Aprovechamos nuestra experiencia en <em>Valtara</em> para crear herramientas especializadas también para el sector SPA y Bienestar.</p>
-            </div>
-        </section>
-
-        <section id="rentabilidad" class="container rentabilidad-seccion">
-            <div class="grid-2" style="align-items: center;">
-                <div>
-                    <h2 class="section-title">Mantenimiento a <span>Costo Cero</span></h2>
-                    <p style="font-size: 18px; margin-bottom: 20px; color: var(--texto-mutado);">
-                        A diferencia del mercado tradicional, desarrollamos bajo la filosofía <em>Static & Vanilla</em>. Al no depender de CMS pesados como WordPress o servidores frágiles, eliminamos cuotas mensuales infladas.
-                    </p>
-                    <div class="stats-container">
-                        <div class="big-number">~$0</div>
-                        <div>
-                            <h3 style="font-size: 20px; margin-bottom: 5px;">Costos Operativos</h3>
-                            <p style="color: var(--texto-mutado);">Arquitectura eficiente que reduce el mantenimiento a lo estrictamente necesario (o nulo en implementaciones estáticas).</p>
-                        </div>
+    <section id="matriz" class="container">
+        <div class="grid-split">
+            <div>
+                <h2 style="font-size: 3rem; margin-bottom: 20px;">Nosotros somos <br><span class="text-gradient">El Motor Creador</span></h2>
+                <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px;">
+                    Grupo Gevizz no es una agencia tradicional. Somos una <strong>matriz tecnológica corporativa</strong> enfocada en el desarrollo de infraestructura digital inquebrantable.
+                </p>
+                <div style="margin-bottom: 25px; display: flex; gap: 15px; align-items: flex-start;">
+                    <div style="background: rgba(59,130,246,0.1); padding: 15px; border-radius: 10px; color: var(--accent-primary);">
+                        <i class="fa-solid fa-sitemap fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 5px;">Los Creadores de Valtara</h4>
+                        <p style="color: var(--text-muted); font-size: 1rem;">Somos el cerebro y el músculo técnico que concibió y desarrolló <em>Valtara Executive</em>. Nuestra tecnología impulsa marcas reales.</p>
                     </div>
                 </div>
-                <div class="exito-box">
-                    <h3 style="color: var(--acento-verde); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">Caso de Éxito Propio</h3>
-                    <h4 style="font-size: 28px; margin-bottom: 15px; font-family: 'Playfair Display', serif;">Valtara Executive</h4>
-                    <p style="margin-bottom: 20px;">
-                        Nuestra propia plataforma corporativa es la prueba irrefutable de nuestro método. Desarrollada y mantenida por Grupo Gevizz, opera con estabilidad del 100%, seguridad nativa y una rentabilidad operativa inigualable.
-                    </p>
-                    <span style="background-color: var(--bg-principal); padding: 5px 15px; border-radius: 20px; font-size: 14px; font-weight: 600;">Predicamos con el ejemplo.</span>
+                <div style="display: flex; gap: 15px; align-items: flex-start;">
+                    <div style="background: rgba(16,185,129,0.1); padding: 15px; border-radius: 10px; color: var(--accent-success);">
+                        <i class="fa-solid fa-chart-line fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 5px;">Misión: Rentabilidad por Diseño</h4>
+                        <p style="color: var(--text-muted); font-size: 1rem;">Diseñamos código puro (Vanilla) y arquitecturas Serverless. ¿El resultado? Plataformas veloces sin cuotas mensuales infladas ni mantenimientos costosos.</p>
+                    </div>
                 </div>
             </div>
-        </section>
+            <div class="image-glass">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1770&auto=format&fit=crop" alt="Matriz Tecnológica Gevizz">
+            </div>
+        </div>
+    </section>
 
-        <section id="inclusion" class="container">
-            <div class="grid-2">
-                <div style="display: flex; flex-direction: column; justify-content: center;">
-                    <h2 class="section-title">Inclusión <span>Radical y Global</span></h2>
-                    <p style="font-size: 18px; margin-bottom: 30px; color: var(--texto-mutado);">
-                        La accesibilidad no es un plugin que instalamos al final. Es el código fundacional. En Grupo Gevizz, implementamos una inclusión que va más allá del alto contraste:
-                    </p>
-                    <ul class="lista-inclusion">
-                        <li><i class="fa-solid fa-check"></i> <strong>Tests en Entornos Reales:</strong> Auditamos herramientas digitales y sitios web sometiéndolos a pruebas exhaustivas de accesibilidad.</li>
-                        <li><i class="fa-solid fa-check"></i> <strong>Inclusión No Centralizada:</strong> Pensamos en la diversidad funcional, visual, cognitiva e incluso tecnológica (conectividad de bajo ancho de banda).</li>
-                        <li><i class="fa-solid fa-check"></i> <strong>Políticas Internas:</strong> Promovemos la equidad laboral, la diversidad de perspectivas y el respeto irrestricto al interior de nuestra organización.</li>
-                    </ul>
-                </div>
-                <div style="background-image: url('https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; border-radius: 12px; min-height: 400px; border: 1px solid var(--borde-sutil); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-                    <!-- Imagen decorativa relacionada a tecnología e inclusión -->
+    <section id="soluciones" class="container" style="padding-top: 50px;">
+        <div class="section-header">
+            <h2>Ingeniería que <span class="text-gradient">Convierte</span></h2>
+            <p>Hablamos código complejo, pero entregamos resultados de negocio simples: más ventas, cero caídas, máxima retención.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <h3>PWA (Progressive Web Apps)</h3>
+                <p>Tu plataforma instalable directamente en el celular de tus clientes, con soporte offline. Todo el poder de una App Nativa, sin pasar por la burocracia ni las comisiones de la App Store.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Service Workers</span>
+                    <span class="tech-tag">Offline First</span>
                 </div>
             </div>
-        </section>
+            <div class="service-card">
+                <i class="fa-solid fa-vr-cardboard"></i>
+                <h3>Webs Inmersivas (SPA)</h3>
+                <p>Sitios web de una sola página que cargan instantáneamente. Diseños fluidos, animaciones elegantes y una experiencia de usuario (UX) que retiene a tus clientes desde el primer segundo.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Vanilla JS</span>
+                    <span class="tech-tag">HTML5 Semántico</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-server"></i>
+                <h3>Arquitectura de Bases de Datos</h3>
+                <p>Diseño, implementación y migración de bases de datos seguras. Estructuramos la información de tu empresa para que sea escalable, encriptada y de acceso ultrarrápido.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Cifrado E2E</span>
+                    <span class="tech-tag">Escalabilidad</span>
+                </div>
+            </div>
+        </div>
 
-        <section id="faq" class="container" style="background-color: var(--bg-terciario); border-radius: 20px; padding: 60px;">
-            <div style="text-align: center; margin-bottom: 40px;">
-                <h2 class="section-title">Preguntas <span>Frecuentes</span></h2>
-                <p class="section-subtitle" style="margin: 0 auto;">Transparencia total sobre nuestra división técnica.</p>
+        <div id="exito" class="success-case grid-split">
+            <div class="success-badge">CASO DE ÉXITO</div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop" alt="Valtara Dashboard" style="width: 100%; border-radius: 15px; border: 1px solid rgba(255,255,255,0.2);">
+            </div>
+            <div>
+                <h4 style="color: var(--accent-primary); font-family: 'Urbanist', sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; margin-bottom: 10px;">Desarrollo In-House</h4>
+                <h3 style="font-size: 2.5rem; margin-bottom: 20px;">Valtara Executive</h3>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px;">
+                    Nuestra mayor carta de presentación es nuestro propio ecosistema. Desarrollamos <strong>Valtara Executive</strong> desde cero: una plataforma robusta, elegante y con un costo operativo cercano a cero gracias a nuestra metodología de despliegue estático.
+                </p>
+                <a href="https://valtaraexecutive.com/" target="_blank" rel="noopener noreferrer" class="btn-main" style="padding: 12px 30px; font-size: 16px;">
+                    Visitar Valtara <i class="fa-solid fa-external-link-alt"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="inclusion" class="container" style="padding-top: 50px;">
+        <div class="grid-split">
+            <div class="image-glass">
+                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=1769&auto=format&fit=crop" alt="Inclusión y Accesibilidad">
+            </div>
+            <div>
+                <h2 style="font-size: 3rem; margin-bottom: 20px;">Inclusión <span class="text-gradient">Radical</span></h2>
+                <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px;">
+                    La accesibilidad no es un plugin que instalamos al final; es el núcleo de nuestro código. En Grupo Gevizz creamos tecnología globalizada que no deja a nadie atrás.
+                </p>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px;">
+                    <li style="display: flex; gap: 15px; font-size: 1.1rem;">
+                        <i class="fa-solid fa-check-circle" style="color: var(--accent-primary); margin-top: 5px;"></i>
+                        <div><strong>Auditorías Reales:</strong> Hacemos test de accesibilidad exhaustivos usando lectores de pantalla y navegación por teclado.</div>
+                    </li>
+                    <li style="display: flex; gap: 15px; font-size: 1.1rem;">
+                        <i class="fa-solid fa-check-circle" style="color: var(--accent-primary); margin-top: 5px;"></i>
+                        <div><strong>Código WCAG:</strong> Alto contraste nativo, semántica perfecta y optimización para conexiones lentas.</div>
+                    </li>
+                    <li style="display: flex; gap: 15px; font-size: 1.1rem;">
+                        <i class="fa-solid fa-check-circle" style="color: var(--accent-primary); margin-top: 5px;"></i>
+                        <div><strong>Cultura Interna:</strong> Políticas laborales de diversidad, equidad y respeto absoluto. El buen código nace de buenas personas.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="container" style="padding-top: 50px;">
+        <div class="section-header">
+            <h2>Dudas <span class="text-gradient">Resueltas</span></h2>
+            <p>Transparencia absoluta. Lo que necesitas saber antes de trabajar con la matriz.</p>
+        </div>
+        <div class="faq-wrapper">
+            <details>
+                <summary>1. ¿Qué relación hay entre Grupo Gevizz y Valtara?</summary>
+                <div class="faq-content">Grupo Gevizz es la empresa matriz (holding) y la división creadora de tecnología. Valtara Executive es nuestra principal marca y plataforma desarrollada in-house, enfocada al sector ejecutivo y de bienestar.</div>
+            </details>
+            <details>
+                <summary>2. ¿Cómo funciona la promoción del costo del dominio?</summary>
+                <div class="faq-content">Por introducción, diseñamos y programamos tu sitio web cobrando únicamente el costo del registro de tu dominio web (.com, .mx). Si decides utilizar un dominio genérico provisto por nosotros, el desarrollo es 100% gratuito. Es nuestra forma de democratizar la alta tecnología.</div>
+            </details>
+            <details>
+                <summary>3. ¿Realmente el mantenimiento cuesta $0?</summary>
+                <div class="faq-content">Sí. Al utilizar arquitecturas modernas como Single Page Applications (SPA) servidas mediante repositorios estáticos (ej. GitHub Pages), no necesitas pagar rentas mensuales de servidores, bases de datos complejas ni plugins como en WordPress.</div>
+            </details>
+            <details>
+                <summary>4. ¿Qué es una PWA y por qué la necesito?</summary>
+                <div class="faq-content">Una Progressive Web App es una web que se comporta como aplicación móvil. Tus clientes pueden "instalarla" en su pantalla de inicio, recibir notificaciones y navegarla hiper-rápido sin que tú tengas que pagar costosos desarrollos para iOS o Android.</div>
+            </details>
+            <details>
+                <summary>5. ¿Hacen diseño para sectores que no sean SPA/Bienestar?</summary>
+                <div class="faq-content">Absolutamente. Aunque nacimos impulsando a Valtara (Bienestar Ejecutivo), nuestra ingeniería es aplicable a e-commerce, consultorías, sector inmobiliario, startups y cualquier negocio que requiera presencia digital premium.</div>
+            </details>
+            <details>
+                <summary>6. ¿Qué significa "Inclusión Radical"?</summary>
+                <div class="faq-content">Significa que programamos el sitio para que personas con discapacidades visuales o motoras puedan usarlo (mediante lectores de pantalla o navegación por teclado), cumpliendo estándares internacionales.</div>
+            </details>
+            <details>
+                <summary>7. ¿Cuánto tiempo tardan en desarrollar un sitio?</summary>
+                <div class="faq-content">Gracias a nuestro desarrollo modular en Vanilla JS y HTML5, los tiempos son extremadamente ágiles. Sitios corporativos inmersivos pueden estar listos en 1 a 3 semanas dependiendo de los requerimientos.</div>
+            </details>
+            <details>
+                <summary>8. ¿Podré editar mi sitio web yo mismo?</summary>
+                <div class="faq-content">Depende del proyecto. Si priorizamos la velocidad y el costo cero, creamos código estático que nosotros actualizamos. Si requieres actualizar noticias diariamente, implementamos un CMS "Headless" ligero para que tú gestiones el contenido.</div>
+            </details>
+            <details>
+                <summary>9. ¿Sus webs aparecen en Google (SEO)?</summary>
+                <div class="faq-content">Por supuesto. Al usar HTML5 semántico y tener tiempos de carga casi instantáneos (algo que Google ama), nuestras plataformas tienen una ventaja competitiva nativa en los motores de búsqueda.</div>
+            </details>
+            <details>
+                <summary>10. ¿Dónde están ubicados?</summary>
+                <div class="faq-content">Operamos como una división tecnológica remota y globalizada. Sin embargo, para asuntos corporativos, compartimos los canales y representación física corporativa de nuestra marca principal, Valtara.</div>
+            </details>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section container">
+        <div class="grid-split">
+            <div>
+                <h2 style="font-size: 3rem; margin-bottom: 20px;">Hablemos de <span class="text-gradient">Negocios</span></h2>
+                <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px;">
+                    Aprovecha nuestra oferta de introducción. Escríbenos directamente y un ingeniero de nuestra matriz se pondrá en contacto contigo.
+                </p>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="font-size: 1.2rem; margin-bottom: 5px;">WhatsApp Directo (División Tech)</h4>
+                    <a href="https://wa.me/523348572070" target="_blank" style="color: var(--accent-primary); font-size: 1.2rem; text-decoration: none;"><i class="fa-brands fa-whatsapp"></i> +52 33 48 57 2070</a>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 5px;">Correo Electrónico Matriz</h4>
+                    <a href="mailto:angel.guerrero@valtaraexecutive.com" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none;"><i class="fa-solid fa-envelope"></i> angel.guerrero@valtaraexecutive.com</a>
+                </div>
             </div>
             
-            <div class="faq-container">
-                <details>
-                    <summary>¿Qué es exactamente Grupo Gevizz?</summary>
-                    <div class="faq-content">Somos la división tecnológica oficial de Valtara Executive. Nos encargamos del diseño, arquitectura y desarrollo de soluciones web, tanto para nuestras plataformas internas como para clientes externos.</div>
-                </details>
-                <details>
-                    <summary>¿Por qué afirman que el costo de mantenimiento es casi de $0?</summary>
-                    <div class="faq-content">Desarrollamos utilizando tecnologías nativas (HTML5, Vanilla JS) y arquitecturas estáticas o Serverless. Al no usar gestores de contenido pesados que requieren actualizaciones constantes de seguridad o bases de datos complejas para sitios informativos, reducimos los gastos operativos mensuales a su mínima expresión.</div>
-                </details>
-                <details>
-                    <summary>¿Qué significa "Inclusión Radical"?</summary>
-                    <div class="faq-content">Significa que la accesibilidad no es un extra. Diseñamos garantizando que los sitios sean utilizables por personas con discapacidades visuales, motoras o cognitivas desde la primera línea de código, cumpliendo rigurosos estándares globales.</div>
-                </details>
-                <details>
-                    <summary>¿Desarrollan sitios solo para el sector SPA y Bienestar?</summary>
-                    <div class="faq-content">No. Aunque aprovechamos nuestra vasta experiencia dentro de Valtara para crear herramientas únicas para el sector SPA, nuestra infraestructura y capacidad técnica nos permiten desarrollar para cualquier tipo de industria o negocio.</div>
-                </details>
-                <details>
-                    <summary>¿Qué es una PWA (Progressive Web App)?</summary>
-                    <div class="faq-content">Es una aplicación web que se comporta como una aplicación móvil nativa. Se puede instalar en el teléfono, funciona más rápido e incluso permite navegación parcial sin conexión a internet.</div>
-                </details>
-                <details>
-                    <summary>¿Cómo garantizan que las plataformas sean accesibles?</summary>
-                    <div class="faq-content">Realizamos pruebas exhaustivas (tests de accesibilidad) tanto con herramientas automatizadas como con pruebas en entornos reales para simular la navegación mediante lectores de pantalla y teclado.</div>
-                </details>
-                <details>
-                    <summary>¿Trabajan con plataformas como WordPress o Shopify?</summary>
-                    <div class="faq-content">Preferimos desarrollar arquitecturas a medida sin dependencias pesadas. Esto nos permite garantizar sitios muchísimo más rápidos, seguros y libres de rentas mensuales ocultas asociadas a plugins comerciales.</div>
-                </details>
-                <details>
-                    <summary>¿Dónde están ubicadas sus oficinas físicas?</summary>
-                    <div class="faq-content">Como división tecnológica, nuestro equipo opera bajo un modelo digital y distribuido. Sin embargo, para asuntos corporativos e institucionales, nos regimos bajo los canales y representaciones oficiales de Valtara Executive.</div>
-                </details>
-                <details>
-                    <summary>¿Cuánto tiempo toma un desarrollo web promedio?</summary>
-                    <div class="faq-content">Depende completamente de la complejidad. Sin embargo, gracias a nuestra metodología de "módulos y código nativo", logramos tiempos de despliegue significativamente más ágiles que el estándar del mercado.</div>
-                </details>
-                <details>
-                    <summary>¿Es posible integrar sus desarrollos con sistemas que ya tengo?</summary>
-                    <div class="faq-content">Sí, mediante el uso de APIs y bases de datos modernas, podemos conectar nuestros desarrollos front-end con plataformas existentes.</div>
-                </details>
-                <details>
-                    <summary>¿Qué tipo de bases de datos implementan?</summary>
-                    <div class="faq-content">Implementamos arquitecturas de bases de datos adaptables a las necesidades del proyecto, priorizando la seguridad, encriptación de datos sensibles y escalabilidad a largo plazo.</div>
-                </details>
-                <details>
-                    <summary>¿Cómo puedo cotizar un proyecto con Grupo Gevizz?</summary>
-                    <div class="faq-content">El primer paso es contactarnos a través de nuestros canales oficiales (WhatsApp o Correo) descritos en la sección inferior de esta página. Realizaremos una evaluación inicial sin compromiso.</div>
-                </details>
+            <div class="form-container">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Solicitar Propuesta</h3>
+                <form id="whatsappForm" onsubmit="enviarWhatsApp(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre o Empresa</label>
+                        <input type="text" id="nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" id="correo" class="form-control" placeholder="juan@empresa.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio">Solución de Interés</label>
+                        <select id="servicio" class="form-control" required>
+                            <option value="">Selecciona una opción...</option>
+                            <option value="Aprovechar Promoción (Solo Dominio)">Aprovechar Promoción (Solo Dominio)</option>
+                            <option value="Desarrollo PWA">Desarrollo de App PWA</option>
+                            <option value="Web Inmersiva (SPA)">Web Corporativa Inmersiva</option>
+                            <option value="Bases de Datos">Implementación de Bases de Datos</option>
+                            <option value="Consultoría / Otro">Consultoría o Dudas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Detalles del Proyecto</label>
+                        <textarea id="mensaje" class="form-control" rows="4" placeholder="Cuéntanos un poco sobre lo que necesitas..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-main" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> Enviar a WhatsApp
+                    </button>
+                </form>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
-    <footer id="contacto">
-        <h2 class="section-title" style="font-size: 32px;">Contacto <span>Institucional</span></h2>
-        <p style="color: var(--texto-mutado);">Canales oficiales de la División de Tecnología.</p>
-        
-        <div class="contacto-grid">
-            <div class="contacto-item">
-                <i class="fa-brands fa-whatsapp"></i>
-                <!-- Link de WhatsApp con número y mensaje precargado -->
-                <a href="https://wa.me/523348572070?text=Hola,%20me%20comunico%20desde%20la%20página%20de%20la%20División%20de%20Tecnología%20Grupo%20Gevizz.%20Me%20interesa%20conocer%20más%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer">
-                    +52 33 48 57 2070
-                </a>
-            </div>
-            <div class="contacto-item">
-                <i class="fa-regular fa-envelope"></i>
-                <!-- Enlace de correo directo -->
-                <a href="mailto:angel.guerrero@valtaraexecutive.com">
-                    angel.guerrero@valtaraexecutive.com
-                </a>
-            </div>
+    <footer>
+        <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+            <i class="fa-solid fa-code-branch"></i> Grupo <span>Gevizz</span>
         </div>
-        
-        <div class="footer-legal">
-            <p>&copy; 2026 Grupo Gevizz. División de Tecnología de Valtara Executive. Todos los derechos reservados.</p>
-        </div>
+        <p style="color: var(--text-muted); font-size: 14px;">
+            &copy; 2026 Grupo Gevizz. La matriz tecnológica creadora de Valtara.<br>
+            Ingeniería inclusiva. Rentabilidad absoluta. Todos los derechos reservados.
+        </p>
     </footer>
 
-</body>
-</html>
+    <script>
+        function enviarWhatsApp(event) {
+            // Prevenir que la página se recargue al enviar el formulario
+            event.preventDefault();
 
-```
+            // Capturar los valores de los inputs
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const servicio = document.getElementById('servicio').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            // Formatear el texto para WhatsApp (usando %0A para saltos de línea)
+            const textoMensaje = `*¡Hola Grupo Gevizz!* 👋%0AMe comunico desde la landing page para solicitar información.%0A%0A*👤 Nombre / Empresa:* ${nombre}%0A*📧 Correo:* ${correo}%0A*🚀 Interés en:* ${servicio}%0A%0A*📝 Detalles del proyecto:*%0A${mensaje}%0A%0A_Quedo atento a su respuesta._`;
+
+            // Construir la URL de WhatsApp con tu número
+            const numeroWhatsApp = "523348572070";
+            const url = `https://wa.me/${numeroWhatsApp}?text=${textoMensaje}`;
+
+            // Abrir WhatsApp en una nueva pestaña
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+    </html>
